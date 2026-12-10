@@ -1,0 +1,145 @@
+{
+  "_comment": "Правила выходов по каналам — для подсветки конфликтов (ТЗ, п. 12.7). Красным — нарушение правила канала. У каждого правила — источник: решение пользователя с датой и его словами.",
+  "_schema": {
+    "version": 1,
+    "timezone": "все времена — местные (настройка locale, web/data/locale.js)",
+    "channels[]": {
+      "id": "string — ключ канала, как channel в team.json",
+      "label": "string",
+      "status": "active | frozen",
+      "formats[]": "{id, label, agent — id из team.json, kind: shorts | long}",
+      "rules[]": "правила (ниже)"
+    },
+    "rule kinds": {
+      "per_day": "{format_kind, exactly?, max?} — сколько роликов этого вида в день (exactly — и не меньше, и не больше)",
+      "alternate": "{format_kind, by_month: {YYYY-MM: {<format>: odd|even}}, slots: {<format>: HH:MM}} — какой формат в какой день и во сколько",
+      "per_week": "{format_kind, count, split?: {<format>: n}} — сколько в неделю (пн–вс)",
+      "weekdays": "{days: [mon..sun], time: HH:MM, window_end?: HH:MM, max_per_day} — в какие дни недели и во сколько",
+      "frozen": "{scheduled_until?: YYYY-MM-DD} — новых выходов нет; уже стоявшие в расписании до даты выходят сами"
+    },
+    "rule fields": "id, kind, …, severity: error (красным) | warn (жёлтым), exceptions?: [YYYY-MM-DD] — даты, где правило не проверять, source — откуда правило",
+    "paths": "путей нет"
+  },
+  "channels": [
+    {
+      "id": "channel-alpha",
+      "label": "Channel Alpha",
+      "status": "active",
+      "formats": [
+        {
+          "id": "W2",
+          "label": "Format One",
+          "agent": "writer2",
+          "kind": "shorts"
+        },
+        {
+          "id": "W3",
+          "label": "Format Two",
+          "agent": "writer3",
+          "kind": "shorts"
+        },
+        {
+          "id": "W2-long",
+          "label": "Format One, длинный",
+          "agent": "writer2",
+          "kind": "long"
+        },
+        {
+          "id": "W3-long",
+          "label": "Format Two, длинный",
+          "agent": "writer3",
+          "kind": "long"
+        }
+      ],
+      "rules": [
+        {
+          "id": "lc-one-short-a-day",
+          "kind": "per_day",
+          "format_kind": "shorts",
+          "exactly": 1,
+          "severity": "error",
+          "source": "пример: пользователь решил"
+        },
+        {
+          "id": "lc-alternate",
+          "kind": "alternate",
+          "format_kind": "shorts",
+          "by_month": {
+            "2026-12": {
+              "W2": "odd",
+              "W3": "even"
+            },
+            "2027-01": {
+              "W2": "even",
+              "W3": "odd"
+            }
+          },
+          "slots": {
+            "W2": "06:00",
+            "W3": "21:00"
+          },
+          "severity": "warn",
+          "source": "пример: пользователь решил"
+        },
+        {
+          "id": "lc-two-long-a-week",
+          "kind": "per_week",
+          "format_kind": "long",
+          "count": 2,
+          "split": {
+            "W2-long": 1,
+            "W3-long": 1
+          },
+          "severity": "warn",
+          "source": "пример: пользователь решил"
+        }
+      ]
+    },
+    {
+      "id": "channel-beta",
+      "label": "Channel Beta",
+      "status": "active",
+      "formats": [
+        {
+          "id": "W1",
+          "label": "Channel Beta",
+          "agent": "writer1",
+          "kind": "long"
+        }
+      ],
+      "rules": [
+        {
+          "id": "writer1-mon-thu-22",
+          "kind": "weekdays",
+          "days": [
+            "mon",
+            "thu"
+          ],
+          "time": "22:00",
+          "window_end": "23:00",
+          "max_per_day": 1,
+          "severity": "error",
+          "exceptions": [
+            "2026-12-02"
+          ],
+          "source": "пример: пользователь решил"
+        }
+      ]
+    },
+    {
+      "id": "channel-gamma",
+      "label": "Channel Gamma",
+      "status": "frozen",
+      "formats": [],
+      "rules": [
+        {
+          "id": "qa-frozen",
+          "kind": "frozen",
+          "scheduled_until": "2026-12-06",
+          "severity": "error",
+          "source": "пример: пользователь решил"
+        }
+      ]
+    }
+  ]
+}

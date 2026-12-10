@@ -1,0 +1,108 @@
+{
+  "_schema": {
+    "about": "Office UI texts in English. Same keys as strings.ru.json; state and activity codes as in web/data/STATE.md. Each line ≤ 40 characters. {n}, {name}, {time}, {source} are placeholders.",
+    "updated": "2026-12-04"
+  },
+  "state": {
+    "working": "working",
+    "waiting_user": "waiting for you",
+    "idle": "resting",
+    "stuck": "stuck",
+    "offline": "away",
+    "side_job": "on a side job",
+    "frozen": "channel paused"
+  },
+  "activity": {
+    "tts": "recording voice",
+    "render": "rendering video",
+    "video": "assembling a video",
+    "studio": "in the studio",
+    "subagents": "waiting for helpers ({n})",
+    "browser": "browsing",
+    "web_search": "searching the web",
+    "messaging": "messaging a colleague",
+    "command": "running a command",
+    "reading": "reading files",
+    "typing": "writing a reply",
+    "thinking": "thinking",
+    "other": "busy",
+    "waiting_bg": "waiting for a background task",
+    "queue": "#{n} in the queue"
+  },
+  "legend": {
+    "title": "What the colors mean",
+    "working": "blue — working",
+    "waiting_user": "orange — waiting for your reply",
+    "idle": "grey — resting",
+    "stuck": "red — no movement for a while",
+    "offline": "empty desk — away",
+    "side_job": "purple — on a side job",
+    "conflict": "red frame — release conflict"
+  },
+  "hint": {
+    "open_office": "Open the office (⌥⌘O)",
+    "open_chat": "Open the agent's chat",
+    "focus_agent": "Show the agent in the office",
+    "answer": "Reply — sent marked “from the office”",
+    "chat_only": "Only in the chat",
+    "screen_mode_on": "Hide texts while sharing your screen",
+    "screen_mode_off": "Show texts again",
+    "camera_overview": "Whole office",
+    "camera_agent": "Closer to the agent",
+    "more": "Everything else is in the office",
+    "status": "Ask how it's going"
+  },
+  "tray": {
+    "waiting": "Waiting for you ({n})",
+    "today": "Out today ({n})",
+    "hot": "Urgent ({n})",
+    "more": "{n} more — open the office",
+    "open_office": "Open the office ⌥⌘O",
+    "screen_mode": "Screen-sharing mode"
+  },
+  "board": {
+    "title": "Task board",
+    "hot": "Urgent",
+    "today": "Today",
+    "week": "This week",
+    "waiting": "Waiting for you",
+    "more": "+ {n} more",
+    "overdue": "overdue",
+    "today_at": "today {time}",
+    "tomorrow_at": "tomorrow {time}",
+    "no_deadline": "no deadline"
+  },
+  "empty": {
+    "nobody_waits": "Nobody is waiting on you",
+    "nothing_hot": "Nothing urgent",
+    "nothing_today": "Quiet today",
+    "nothing_week": "Nothing this week",
+    "no_releases_today": "No releases today",
+    "no_releases_tomorrow": "No releases tomorrow",
+    "all_resting": "Everyone is resting",
+    "nobody_here": "Nobody in the office yet"
+  },
+  "error": {
+    "no_data_from": "No data from {source}",
+    "collector": "Collector is silent — statuses are old",
+    "registry": "No task feed — tasks are old",
+    "team": "Can't read team.json",
+    "channels": "Can't read channels.json",
+    "weather": "No weather — offline",
+    "stale": "Data not updated for {n} min",
+    "chat_link": "The chat didn't open — open Claude"
+  },
+  "conflict": {
+    "two_same_channel_day": "Two videos on one day",
+    "not_uploaded_24h": "Not uploaded, out in under 24 h",
+    "wrong_slot": "Wrong slot for the schedule",
+    "missing_day": "Nothing out on this day",
+    "frozen_release": "Release on a paused channel",
+    "wrong_weekday": "Wrong day of the week"
+  },
+  "freshness": {
+    "just_now": "just now",
+    "minutes_ago": "{n} min ago",
+    "hours_ago": "{n} h ago"
+  }
+}

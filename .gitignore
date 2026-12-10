@@ -1,0 +1,15 @@
+# личная конфигурация и данные — не заливать
+web/data/team.json
+logs/
+cache/
+debug/
+outbox/
+qa/
+renders/
+mac/build/
+*.bak*
+.DS_Store
+node_modules/
+dist/
+build/*.icns
+build/*.ico

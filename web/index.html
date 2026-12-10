@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Офис агентов</title>
+<link rel="stylesheet" href="app/office.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.min.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels" aria-hidden="false"></div>
+<div id="toolbar" role="toolbar" aria-label="Камера и режимы">
+  <button id="btn-overview" type="button" title="Весь офис">Весь офис</button>
+  <div class="menu-wrap">
+    <button id="btn-agent" type="button" aria-haspopup="true" title="Поближе к агенту">К агенту ▾</button>
+    <div id="agent-menu" class="menu" hidden></div>
+  </div>
+  <button id="btn-screen" type="button" aria-pressed="false" title="Спрятать тексты: показ экрана">Показать экран</button>
+  <div class="menu-wrap">
+    <button id="btn-settings" type="button" aria-haspopup="true" title="Графика">⚙︎</button>
+    <div id="settings-menu" class="menu" hidden>
+      <div class="menu-title">Графика</div>
+      <label><input type="radio" name="quality" value="auto" checked> Авто</label>
+      <label><input type="radio" name="quality" value="high"> Высокий</label>
+      <label><input type="radio" name="quality" value="medium"> Средний</label>
+      <div id="quality-note" class="menu-note"></div>
+      <div class="menu-title">Язык / Language</div>
+      <label><input type="radio" name="lang" value="en"> English</label>
+      <label><input type="radio" name="lang" value="ru"> Русский</label>
+    </div>
+  </div>
+</div>
+<div id="status">
+  <span id="clock">--:--</span><span id="weather" class="muted"></span>
+  <span id="fresh" class="muted"></span>
+</div>
+<div id="banner" hidden></div>
+<aside id="card" hidden aria-live="polite"></aside>
+<div id="toast" hidden></div>
+<div id="debug" hidden></div>
+<div id="boot">Офис открывается…</div>
+<script type="module" src="app/main.js"></script>
+</body>
+</html>

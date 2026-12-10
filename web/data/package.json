@@ -1,0 +1,10 @@
+{
+  "name": "office-agents-data",
+  "private": true,
+  "type": "module",
+  "description": "Сборщик состояния агентов для «Офиса агентов». Без зависимостей.",
+  "scripts": {
+    "test": "node --test test/",
+    "live": "node live.mjs"
+  }
+}

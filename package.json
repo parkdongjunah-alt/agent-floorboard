@@ -1,0 +1,71 @@
+{
+  "name": "agent-floorboard",
+  "productName": "Agent Floorboard",
+  "version": "0.2.0",
+  "description": "A local 3D office for watching your Claude Code sessions.",
+  "license": "MIT",
+  "author": "parkdongjunah-alt",
+  "private": true,
+  "main": "app/main.cjs",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test app/test web/app/test web/ui/test web/scene/test web/data/test tools/test",
+    "icons": "node tools/make_icons.mjs",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "io.github.agentfloorboard",
+    "productName": "Agent Floorboard",
+    "asar": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**",
+      "server/**",
+      "web/**",
+      "LICENSE",
+      "package.json",
+      "!**/test/**",
+      "!web/data/team.json",
+      "!**/*.md",
+      "!web/data/live.mjs",
+      "!web/data/perf.mjs"
+    ],
+    "extraResources": [],
+    "publish": null,
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.developer-tools",
+      "identity": null,
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    },
+    "dmg": {
+      "sign": false
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Agent-Floorboard-Setup-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "allowScripts": {
+    "electron@45.6.1": true
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "_comment": "Optional. Without team.json the office works in auto mode: every live Claude Code session takes a free desk. Copy this file to team.json only to set names, desks and colours (hostSessionId — see ~/.claude/sessions/<pid>.json). autoSeat: true also seats sessions that are not listed. Optional \"locale\" (time zone, weather city) — see README.",
+  "showGuests": false,
+  "autoSeat": true,
+  "agents": [
+    {
+      "id": "manager",
+      "name": "Менеджер",
+      "hostSessionId": "local_00000000-0000-0000-0000-000000000011",
+      "desk": "manager-glass",
+      "channel": "all",
+      "color": "#5B6B8C",
+      "shortName": "Менеджер",
+      "aliases": [
+        "менеджер",
+        "Менеджер",
+        "manager"
+      ]
+    },
+    {
+      "id": "writer1",
+      "name": "Channel Beta",
+      "hostSessionId": "local_00000000-0000-0000-0000-000000000012",
+      "desk": "detective",
+      "channel": "channel-beta",
+      "color": "#1F3A5F",
+      "shortName": "Beta",
+      "aliases": [
+        "W1",
+        "Канал B",
+        "Channel Beta"
+      ]
+    },
+    {
+      "id": "writer2",
+      "name": "Format One",
+      "hostSessionId": "local_00000000-0000-0000-0000-000000000013",
+      "desk": "artist",
+      "channel": "channel-alpha",
+      "color": "#E07B39",
+      "shortName": "Alpha One",
+      "aliases": [
+        "W2",
+        "Channel Alpha: Format One",
+        "Format One"
+      ]
+    },
+    {
+      "id": "writer3",
+      "name": "Format Two",
+      "hostSessionId": "local_00000000-0000-0000-0000-000000000014",
+      "desk": "workshop",
+      "channel": "channel-alpha",
+      "color": "#3C9D5D",
+      "shortName": "Alpha Two",
+      "aliases": [
+        "W3",
+        "Channel Alpha: Format Two",
+        "Format Two"
+      ]
+    },
+    {
+      "id": "analyst",
+      "name": "Аналитик",
+      "hostSessionId": "local_00000000-0000-0000-0000-000000000015",
+      "desk": "monitors",
+      "channel": "all",
+      "color": "#2D7DD2",
+      "shortName": "Аналитик",
+      "aliases": [
+        "аналитик",
+        "analyst"
+      ]
+    },
+    {
+      "id": "scrum",
+      "name": "Скрам-мастер",
+      "hostSessionId": "local_00000000-0000-0000-0000-000000000016",
+      "desk": "kanban",
+      "channel": "all",
+      "color": "#8E6BBF",
+      "shortName": "Скрам",
+      "aliases": [
+        "скрам",
+        "скрам-мастер",
+        "scrum"
+      ]
+    },
+    {
+      "id": "qa",
+      "name": "Channel Gamma",
+      "hostSessionId": "local_00000000-0000-0000-0000-000000000017",
+      "desk": "qa",
+      "activeDesk": "qa-temp",
+      "frozen": true,
+      "channel": "channel-gamma",
+      "color": "#C0392B",
+      "shortName": "Gamma",
+      "aliases": [
+        "QA",
+        "Channel Gamma",
+        "нарезка трансляции"
+      ]
+    }
+  ],
+  "showAgentDescriptions": false
+}
