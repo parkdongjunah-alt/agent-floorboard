@@ -443,7 +443,7 @@ test('redact: 22 вида приватного (таблица QA) и обычн
   const cases = [
     ['Отправить на qa.canary@example.invalid?', /example\.invalid/], ['адрес <ivan.petrov+yt@gmail.com>', /gmail/],
     ['ключ sk-ant-api03-AbCdEf0123456789xyzXYZ', /sk-ant/], ['токен ghp_0123456789abcdefABCDEF0123456789abcd', /ghp_/],
-    ['xoxb-123456789012-abcdefghij', /xoxb/], ['AKIAIOSFODNN7EXAMPLE', /AKIA/], ['AIzaSyA-0123456789abcdefghijklmnopqrstu', /AIza/],
+    ['xoxb-123456789012-abcdefghij', /xoxb/], ['AKIAIOSFODNN7EXAMPLE', /AKIA/], ['AIza' + 'SyA-0123456789abcdefghijklmnopqrstu', /AIza/] /* фейк, склеен, чтобы сканер GitHub не принимал за ключ */,
     ['eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0In0.abcDEF123_-xyz', /eyJ/], ['Authorization: Bearer abc.def-123', /abc\.def/],
     ['пароль: Qwerty123', /Qwerty/], ['код: 482915', /482915/], ['код подтверждения 482915', /482915/], ['your code is 482915', /482915/],
     ['звоните +7 701 234 56 78', /701/], ['тел. 8 (701) 234-56-78', /234-56/], ['карта 4111 1111 1111 1111', /4111 1111/],
